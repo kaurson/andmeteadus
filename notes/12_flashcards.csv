@@ -1,0 +1,53 @@
+question,answer,lecture,priority,type
+"Name the three families of data sources.","Own data (files, databases, streams); Internet (open, academic, commercial, web pages); making new data (sensors, experiments, surveys, crowd-sourcing).",12,Should,definition
+"Why prefer a web service API over screen-scraping?","Large sites discourage scraping and provide APIs; the API is the 'right' way to get online data.",12,Should,procedure
+"What is a web service?","A software system designed for interoperable machine-to-machine interaction over a network.",12,Should,definition
+"Two main web service mechanisms?","SOAP/WSDL (XML RPC-style messages, request-response cycle) and REST (stateless, URLs encode state).",12,Should,distinguish
+"What are log files and who creates them?","Records created by processes, usually daemons (web server, database server, syslog).",12,Nice,definition
+"What is business intelligence (BI)?","Strategies and technologies for business data analysis.",12,Should,definition
+"What is open data?","Data freely available to everyone to use and republish without restrictions from copyright, patents or other control.",12,Should,definition
+"BI level: basic querying and reporting (OLTP) answers what question?","'Tell me what happened.'",12,Should,definition
+"BI level: business analysis (OLAP) answers what question?","'Tell me what happened and why.'",12,Should,definition
+"BI level: data mining answers what question?","'Tell me something interesting' or 'what might happen'.",12,Should,definition
+"BI level: dashboards answer what question?","'Tell me lots of things, but summarize well.'",12,Should,definition
+"List the data-management problems of a store chain (BI).","Data duplication, heterogeneous sources, lack of support for analysis, bad quality, volatility.",12,Should,definition
+"What does 'volatile' data mean in BI?","Data is deleted in operational systems (e.g. after 6 months) and changes over time, so there is no history.",12,Should,definition
+"Requirements a data architecture must satisfy?","Speed, reliability, security, cost (and others); it must support the operations (downloading, storing, querying, analysing, backup, sharing, deletion...).",12,Nice,definition
+"Name the three levels of data architecture.","Conceptual (what data), logical (arrangement: schemas, tables, files), physical (implementation: format, query support, location, storage).",12,Should,definition
+"Conceptual vs logical vs physical architecture: where do tables and columns belong?","Logical architecture (arrangement of data: schemas, tables, rows, columns, fields, files).",12,Should,classify
+"Is 'data on tape vs disk vs cloud' conceptual, logical or physical architecture?","Physical (location and storage).",12,Should,classify
+"Describe data integration with wrappers.","Each source has a wrapper; a mediated schema (virtual database) sits on top; data stay in the sources.",12,Must,definition
+"Describe data integration with a data warehouse.","Sources -> ETL -> data warehouse; data are copied into one store.",12,Must,definition
+"Wrappers vs data warehouse: key difference?","Wrappers give a virtual database (no copy); warehouse physically loads transformed data via ETL.",12,Must,distinguish
+"What does ETL stand for?","Extract, Transform, Load.",12,Must,definition
+"Where can the Transform step of ETL happen?","At the source, at the sink, or in a staging area.",12,Should,definition
+"Give example ETL tools for spreadsheet-level, enterprise and cloud stacks.","Copy-paste/Zapier; Informatica/Talend; Airflow/Spark/Kafka (examples on slides).",12,Nice,definition
+"What do DDL and DML stand for and do?","Data Definition Language: create/modify/delete relations, constraints, users. Data Manipulation Language: queries, add/modify/remove tuples.",12,Should,distinguish
+"Who enforces field types in a relational database?","The DBMS, whenever tuples are added or modified.",12,Should,definition
+"What does a join of two tables do?","Combines rows from two tables that match on a key (e.g. S.sid = E.sid), optionally filtered by a condition.",12,Should,definition
+"Data footprint vs data shadow?","Footprint: data the individual knowingly makes public. Shadow: data gathered without their knowledge, consent or awareness.",12,Must,distinguish
+"Name sensitive data categories.","Health, education, finance, demographic, criminal, location, behavior.",12,Should,definition
+"What did the Target pregnancy case show?","Predictive models from shopping data can infer sensitive facts (pregnancy) and reveal them via targeted ads.",12,Should,interpret
+"List four basic anonymization techniques.","Replace identifiers with random ones; abstraction (values -> ranges); cluster and replace by centroid; remove values.",12,Must,procedure
+"What is re-identification?","Combining multiple datasets to reveal the identity of a person in an anonymized dataset.",12,Must,definition
+"Which attributes uniquely identified 87% of the US population (Weld example)?","Birth date, sex and 5-digit ZIP code.",12,Must,interpret
+"How were Netflix reviews re-identified?","By linking review dates to named IMDB reviews.",12,Should,interpret
+"How many spatiotemporal points re-identify 90% of individuals?","Four.",12,Should,definition
+"Define k-anonymity.","At least k individuals share the same identifying (quasi-identifier) values.",12,Must,definition
+"Define l-diversity.","Individuals sharing the same identifying values have at least l distinct values of the sensitive attribute.",12,Must,definition
+"How to compute k of a table by hand?","Group rows by identical quasi-identifier values; k = size of the smallest group.",12,Must,calculate
+"How to compute l of a table by hand?","In each QI group count distinct sensitive values; l = smallest count.",12,Must,calculate
+"Slide table (11 rows, QI Race/Birth/Gender/ZIP, sensitive Problem): k and l?","k=2, l=1.",12,Must,calculate
+"Why can a k-anonymous table still leak the sensitive value?","If all members of a group share the same sensitive value (l=1), group membership reveals it.",12,Must,interpret
+"Which four anonymity methods does the lecture list?","k-anonymization, l-diversity, t-closeness, differential privacy.",12,Should,definition
+"What problem does differential privacy address?","Comparing aggregates before/after removing person X reveals X's sensitive attribute.",12,Must,definition
+"How does differential privacy work?","It adds noise to the retrieval process so comparisons do not reveal the actual sensitive value.",12,Must,procedure
+"Why is 'data science is objective because it uses numbers' wrong?","Data come from a prejudiced society; algorithms learn and reinforce the bias (amoral, not objective).",12,Must,interpret
+"Describe the policing feedback loop.","Prejudice -> more surveillance of group X -> more crimes found -> data confirm prejudice -> algorithm learns it -> surveillance continues.",12,Must,interpret
+"Why is discrimination hard to prove with automatic decisions?","Profiles from noisy partial sources are biased and decisions are black-box (e.g. no loan, black-list).",12,Should,interpret
+"Name the eight OECD fair information principles.","Collection limitation, data quality, purpose specification, use limitation, security safeguards, openness, individual participation, accountability.",12,Must,definition
+"OECD purpose specification vs use limitation?","Purpose specification: disclose purposes before collection/on change. Use limitation: no use or disclosure for other purposes without consent or legal authority.",12,Should,distinguish
+"List the GDPR rights from the lecture.","Access, be forgotten, data portability, be informed, correction, restrict processing, object, be notified of breach.",12,Must,definition
+"GDPR: right to be forgotten vs right to restrict processing?","Forgotten: data deleted. Restrict: record stays but is not used for processing.",12,Must,distinguish
+"Within what time must a data breach be notified under GDPR (lecture)?","72 hours after becoming aware.",12,Must,definition
+"GDPR: right to data portability?","Transfer data from one provider to another in a commonly used, machine-readable format.",12,Should,definition

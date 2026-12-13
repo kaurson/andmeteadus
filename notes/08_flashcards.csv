@@ -1,0 +1,63 @@
+question,answer,lecture,priority,type
+What is a false positive?,"Predicted positive but actually negative (Type I error). E.g. network says opossum, it is an ondatra.",08,Must,definition
+What is a false negative?,Predicted negative but actually positive (Type II error).,08,Must,definition
+Accuracy formula?,(TP+TN)/Total,08,Must,definition
+Precision formula?,TP/PPos = TP/(TP+FP): share of predicted positives that are actually positive.,08,Must,definition
+Recall formula? Other name?,TP/Pos = TP/(TP+FN). Same as TPR (true positive rate).,08,Must,definition
+FPR formula?,FP/Neg = FP/(FP+TN): share of actual negatives wrongly predicted positive.,08,Must,definition
+Difference between precision and recall denominators?,Precision divides by predicted positives (PPos); recall divides by actual positives (Pos).,08,Must,distinguish
+"Confusion matrix TP=10,FN=10,FP=30,TN=50: accuracy?",(10+50)/100 = 0.60,08,Must,calculate
+"Confusion matrix TP=10,FN=10,FP=30,TN=50: precision?",10/40 = 0.25,08,Must,calculate
+"Confusion matrix TP=10,FN=10,FP=30,TN=50: recall/TPR?",10/20 = 0.50,08,Must,calculate
+"Confusion matrix TP=10,FN=10,FP=30,TN=50: FPR?",30/80 = 0.375,08,Must,calculate
+Why do imbalanced tasks need more than accuracy?,"Few positives, many negatives, and FP/FN costs often differ; accuracy can look fine while precision or recall is poor.",08,Should,interpret
+"Classifier says opossum, true class ondatra, opossum = positive. Type of outcome?",False positive.,08,Must,classify
+Why output scores instead of labels?,A threshold on the score lets you change the TPR/FPR trade-off without learning a new classifier.,08,Must,definition
+What does a KNN score mean?,Proportion of positive neighbours.,08,Should,definition
+What does an SVM score mean?,Signed distance to the decision boundary.,08,Should,definition
+What does a decision tree score mean?,Proportion of positive training instances in the leaf.,08,Should,definition
+What does a random forest score mean?,Proportion of trees predicting positive.,08,Should,definition
+What is the ROC curve?,Plot of TPR (y) against FPR (x) for all possible score thresholds. ROC = Receiver Operating Characteristic.,08,Must,definition
+Procedure: build ROC by threshold sweep.,Sort by score descending; for each threshold predict positive if score >= threshold; compute TPR=TP/P and FPR=FP/N; plot and connect points.,08,Must,procedure
+Procedure: build ROC by walking on grid.,"Sort labels by descending score; go up 1/P for each 1, right 1/N for each 0.",08,Must,procedure
+What is AUC?,Area under the ROC curve.,08,Must,definition
+AUC = 0.5 means?,Random guessing.,08,Must,interpret
+AUC = 1 means?,Perfect classification.,08,Must,interpret
+"Labels (1,1,0,1,0) sorted by score. What is the AUC?","Up, up, right, up, right: 2/3*1/2 + 1*1/2 = 5/6 = 0.83.",08,Must,calculate
+"Labels (1,1,0,1,0), threshold >= 0.7 (top score 0.7): TPR and FPR?","TPR = 1/3, FPR = 0.",08,Must,calculate
+"Labels (1,1,0,1,0), threshold >= 0.5: TPR and FPR?","TPR = 2/3, FPR = 1/2 (the 0.5 instance is a negative).",08,Must,calculate
+Where is the 'predict everything positive' point on a ROC?,"(FPR=1, TPR=1), top-right corner.",08,Should,interpret
+"If false negatives cost more than false positives, how move the threshold?","Lower it: higher TPR, accepting higher FPR.",08,Should,interpret
+Where did ROC originate?,Radar data analysis in World War II.,08,Nice,definition
+What is regression?,"Prediction of a numeric label from features, learned from training data with known labels.",08,Must,definition
+"Linear regression model, simple form?",y = alpha + beta*x + eps,08,Must,definition
+Meaning of alpha in y = alpha + beta*x + eps?,Intercept (bias): mean of y when x = 0.,08,Must,definition
+Meaning of beta?,Slope/coefficient/weight: how much output increases when input increases by one unit.,08,Must,definition
+Meaning of eps (residual)?,Noise/error term: what we cannot predict from x. Residual = actual - predicted.,08,Must,definition
+What does OLS minimise?,"Sum (or mean) of squared residuals, i.e. MSE.",08,Must,definition
+MSE formula?,(1/N) * sum (y_i - yhat_i)^2,08,Must,definition
+OLS formula for beta in simple regression?,beta = sum (x_i - xbar)(y_i - ybar) / sum (x_i - xbar)^2,08,Must,procedure
+OLS formula for alpha?,alpha = ybar - beta * xbar,08,Must,procedure
+"Least squares line for (1,2),(2,3),(3,5)?","beta=1.5, alpha=1/3; y = 1/3 + 1.5x.",08,Must,calculate
+"Given mpg = 38.86 - 5.38*wt, predict mpg at wt=3.",38.86 - 16.14 = 22.72,08,Should,calculate
+Interpret slope -5.38 in mpg vs weight (1000 lbs).,Each extra 1000 lbs lowers predicted mpg by 5.38.,08,Should,interpret
+Which measures evaluate numeric predictions?,"MSE and MAE. F-measure, accuracy and recall are for classification.",08,Must,classify
+"Multivariate fit: train MSE 0.44, test MSE 338. Diagnosis?",Severe overfitting: too complex model (11 parameters from 16 instances); OLS fits noise.,08,Must,interpret
+Baseline constant model in the mpg example?,"Predict the mean (mpg=20.737): train MSE 36.6, test MSE 34.6.",08,Nice,interpret
+How is a multivariate linear model solved in practice?,"Iterative methods such as gradient descent, since matrix inversion is costly.",08,Nice,definition
+Regularisation objective?,Minimise Error + lambda * Complexity.,08,Must,definition
+Effect of higher lambda?,Favours simpler models; lower lambda favours accuracy on training data.,08,Must,definition
+Lasso penalty?,||beta||_1 = sum |beta_i|,08,Must,definition
+Ridge penalty?,||beta||_2^2 = sum beta_i^2,08,Must,definition
+Lasso vs Ridge behaviour?,Lasso sets many coefficients to exactly 0 (feature selection); Ridge keeps all but shrinks them.,08,Must,distinguish
+"Penalty for beta=(3,-2,0): Lasso and Ridge?",Lasso 5; Ridge 13.,08,Should,calculate
+How to choose lambda?,Cross-validation.,08,Must,procedure
+Does increasing polynomial degree reduce overfitting?,"No, it increases model complexity (quadratic in wt: test MSE 13.6 vs linear 12.2).",08,Must,interpret
+What does 'linear model' mean in linear regression?,"Linear in the parameters, not in the features (x^2, sqrt(x), log(x) allowed).",08,Must,definition
+Is y = b0 + b1*x1 + b2^2*x2 a linear model?,"No, parameter b2 is squared.",08,Should,classify
+How to use a categorical feature in linear regression?,Convert it to binary 0/1 indicator features (e.g. gradeIsA ... gradeIsF).,08,Should,procedure
+Which method is dedicated to regression with categorical features?,ANOVA (analysis of variance).,08,Nice,definition
+List the conditions for linear regression to work well.,Linear x-y relationship; y normal at each x; no heteroscedasticity; independent normal errors; no multicollinearity.,08,Should,definition
+What is heteroscedasticity?,Variance of the errors systematically changes with x (homoscedasticity = constant variance).,08,Should,definition
+Interpolation vs extrapolation?,Interpolation: predicting inside the training-data region. Extrapolation: outside it; generally very high errors.,08,Must,distinguish
+Are linear methods useful when assumptions are violated?,"Yes, often still very competitive with other methods.",08,Nice,interpret

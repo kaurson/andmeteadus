@@ -1,0 +1,48 @@
+question,answer,lecture,priority,type
+"What are the four attribute types and their supported operations?","Nominal: =, ≠. Ordinal: + <, >. Interval: + +, −. Ratio: + ×, /.",02,Must,definition
+"Attribute-type test: how to decide the type from two values?","Divide meaningfully -> ratio; else subtract -> interval; else compare -> ordinal; else nominal.",02,Must,procedure
+"Which attribute types are categorical and which numeric?","Categorical: nominal, ordinal. Numeric: interval, ratio.",02,Must,definition
+"Type of: name of a person?","Nominal (alphabetical order possible but not sensible).",02,Must,classify
+"Type of: phone number?","Nominal (can be sorted numerically, but nobody needs to).",02,Must,classify
+"Type of: salary?","Ratio (division is meaningful; s.18 lists monetary quantities as ratio).",02,Must,classify
+"Type of: date of birth?","Interval (differences meaningful, no true zero).",02,Must,classify
+"Type of: final grade A-F?","Ordinal (comparable, differences not meaningful).",02,Must,classify
+"Type of: temperature in Celsius/Fahrenheit vs Kelvin?","Celsius/Fahrenheit: interval. Kelvin: ratio.",02,Must,classify
+"Type of: Estonian personal ID number?","Categorical (nominal), although stored as a number.",02,Must,classify
+"Type of: string '58%'?","Numeric (ratio), although stored as a string.",02,Must,classify
+"Does database storage type determine the true attribute type?","No. E.g. personal ID is stored as number but is categorical; '58%' is a string but numeric.",02,Must,distinguish
+"A float column has only values 0.0 and 1.0. What to consider?","Perhaps nominal is more appropriate (lecture: 'perhaps'), e.g. a yes/no flag.",02,Must,classify
+"Other names for data object and for attribute?","Object: sample, example, instance, data point, tuple. Attribute: property, feature.",02,Should,definition
+"In a database table, what are rows and columns?","Rows = data objects, columns = attributes.",02,Should,definition
+"Steps of the first look at a nominal attribute?","Print values; count per value; visual histogram; mode; check typos, case, missing markers, pattern breakers, absent possible values.",02,Must,procedure
+"Which missing-value markers should you look for?","'N/A', 'none', '-', '' and others; check whether different markers mean different things.",02,Must,procedure
+"What to do when documentation lists possible values that are absent from the data?","Show them as empty bars in the histogram (in the right place for ordinal).",02,Should,procedure
+"What does an ordinal attribute add to the first look?","Keep order in histograms; min, max, median, quantiles; check documented order.",02,Must,procedure
+"What does a numeric attribute add to the first look?","Really numeric? discrete vs continuous? quantiles, mean, histogram; check frequent values, rounding.",02,Must,procedure
+"A numeric column has an unusually frequent value such as 0. Meaning?","May denote missingness (treat as N/A) or an extremal/capped value.",02,Must,interpret
+"What does the course mean by a 'discrete' attribute?","Categorical or integer numeric. (In maths: any countable set.)",02,Should,definition
+"What are quartiles, deciles, percentiles?","Split sorted data into 4, 10, 100 equal parts. Q1 = 25th percentile, median = 50th.",02,Must,definition
+"3rd quartile lies between which deciles?","7th and 8th (75th percentile = 7.5 deciles).",02,Must,calculate
+"4th decile = quantile at what value?","0.4",02,Should,calculate
+"For which attribute types can quantiles be computed? The mean?","Quantiles: ordinal (and numeric), need an order. Mean: numeric only.",02,Must,distinguish
+"Mode, median, mean of 1,2,2,2,3,3,4,7?","Mode 2; median 2.5; mean 3.0.",02,Must,calculate
+"Mode, median, mean of data 0,0,0,1,2,3?","Mode 0; median 0.5; mean 1.",02,Must,calculate
+"Variance and std of 1,2,2,2,3,3,4,7 (mean 3)?","Variance = 24/8 = 3.0; std = sqrt(3) = 1.73.",02,Must,calculate
+"Define variance and standard deviation.","Variance: average squared deviation from the mean. Std: its square root.",02,Must,definition
+"Definition of mode, median, mean for a distribution?","Mode: most probable value (highest density if continuous). Median: 50% quantile. Mean: average / expected value, centre of mass.",02,Must,definition
+"Frequency vs relative frequency histogram?","Frequency: counts. Relative: proportions, bar heights sum to 1, interpretable as probability of a random item.",02,Must,distinguish
+"What is a density histogram?","Y-axis scaled so bar areas sum to 1; invariant to bin size; probability = bar area.",02,Must,definition
+"Why bins for continuous data?","Values mostly differ per item, so a per-value histogram is uninformative.",02,Should,interpret
+"What does the area under a pdf mean?","Total area is 1; area between a and b = P(a < X < b).",02,Must,definition
+"Right-skewed vs left-skewed: relation of mean and mode?","Right (positive): mean above mode. Left (negative): mean below mode.",02,Must,distinguish
+"Bimodal vs multimodal (precise meaning)?","Bimodal: pdf has two local maxima. Multimodal: two or more.",02,Should,definition
+"What is a symmetric distribution?","Mirror image around a vertical axis of symmetry.",02,Should,definition
+"Uniform distribution on [a,b]: pdf?","Constant 1/(b-a) on [a,b], 0 elsewhere.",02,Must,definition
+"Normal distribution: what do mean and std represent? 68-95-99.7 rule?","Mean: central tendency; std: spread. Within 1/2/3 sd of the mean: 68%/95%/99.7%.",02,Must,definition
+"Why is the normal distribution so common?","Sum of many i.i.d. random variables is approximately normal.",02,Should,interpret
+"What is the standard normal distribution?","N(0,1).",02,Should,definition
+"What is a power-law distribution? Example?","Probability of an M times bigger value is K times smaller; tall head, long tail; 80% of sales from 20% of items.",02,Must,definition
+"What is a heavy-tailed distribution?","Extreme values more likely than under normal; tails not exponentially bounded.",02,Should,definition
+"Why should an age histogram be sorted by age, not by frequency?","Ordered by frequency the ages lose their meaningful order and the shape is unreadable.",02,Should,interpret
+"Histogram with two equal mirrored peaks: describe it.","Bimodal symmetric.",02,Should,interpret
+"Histogram with two peaks of different height: describe it.","Bimodal asymmetric.",02,Should,interpret

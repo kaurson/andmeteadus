@@ -1,0 +1,17 @@
+# Lecture 07: cheat sheet candidates
+
+1. **[Must] Evaluation formulas** (7.9 s.7-12). Acc = (TP+TN)/Total. Precision = TP/PPos = TP/(TP+FP). Recall = TP/Pos = TP/(TP+FN). F = 2/(1/P + 1/R) (harmonic mean). Type I = FP, Type II = FN. Example TP10 FN10 FP30 TN50: Acc .60, P .25, R .50, F .33 (slide prints .40 = slide typo).
+2. **[Must] Imbalanced data rule** (7.9 s.5, 12). Majority classifier on 8/92 data: Acc 92%, F = 0. Use F-measure, not accuracy. Fixes: undersample (lose data), oversample (copies, not always helpful), augment (shift, rotate, noise; hard outside images).
+3. **[Must] Correct tuning recipe** (7.7 s.4-5). Never tune on test. Train/validation split (or CV), pick best on validation, one-shot test evaluation of the best, report. Reporting best validation score = optimistic (mock Q4).
+4. **[Must] Cross-validation steps** (7.7 s.18-30). Hold out test. K folds of the training data; train on K-1, validate on 1; repeat for all folds; average; compare hyperparameters; best then goes to test. Aim: optimise hyperparameters. Slide numbers 0.75, 0.85, 0.91, 0.68: mean = 0.7975 (slide says 0.75).
+5. **[Must] ML pipeline order** (7.8). Raw data, preprocessing, feature extraction, train/test split (test set locked), choose model, CV for parameters, train on whole training set, evaluate on test, report. Changing the model after test results breaks the test set.
+6. **[Must] Overfitting recognition** (7.6 s.9-13, plot s.12). Test error much worse than training error. Train error falls with complexity; test error U-shaped. Test > train almost always (slide wording), because noise on test differs from noise fitted on train.
+7. **[Must] Random forest** (7.2, 7.3). Per tree: bootstrap rows (with replacement) + random features per split; build tree; repeat N times. Predict: all trees vote / average. Example 6,3,6 gives 6 (66.7%). More trees: smoother boundary, prefer more if affordable.
+8. **[Must] SVM definitions** (7.5 s.14-23). Margin = distance of line to closest instance. SVM = max-margin hyperplane. Support vectors = instances at margin distance fixing the line. Soft margin: parameter C, high C strict (few violations), low C lenient.
+9. **[Should] Kernels** (7.5 s.29-34). Linear (no mapping), polynomial (all polynomials up to degree), RBF (infinite-dim, related to Euclidean distances to training points). Needed for non-linear (circle) boundary; linear SVM cannot learn a circle. "SVM" = kernel soft-margin SVM.
+10. **[Must] Hyperparameter table** (7.7 s.3). KNN: K, distance. Tree: metric (gini/info gain), stopping criteria. RF: tree params + number of trees. SVM: C (1e-5..1e5), kernel parameters.
+11. **[Should] KNN scaling** (7.4 s.19-21). Different scales: pressure dominates distance (2.04 vs 1.50 in slide example). Rescale features to [0,1] before KNN. K=1 jagged, K=100 all majority class.
+12. **[Should] Split sizes and roles** (7.6 s.11; 7.7 s.16). Typical splits 50/50, 67/33, 80/20. 60/20/20 = fit / tune+evaluate / one-shot final test. Report accuracy on test only.
+13. **[Nice] Nearest-centre classifier** (7.5 s.4-5). Compute class centres; predict class of nearest centre; boundary is a line between the centres.
+14. **[Should] SVM by-hand margin picture** (illustrative). 1-D: class A at 0.1, 0.3; class B at 0.8, 0.9. Threshold 0.55 gives margin 0.25 (max); support vectors 0.3 and 0.8.
+15. **[Nice] Quiz answers to remember**. RF with pixels all 222 gives 3 (7.3 s.15). Depth-1 tree on toy data: 10 errors (7.4 s.7). Aim of CV: optimising hyperparameters (7.7 s.32).

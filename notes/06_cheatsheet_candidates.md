@@ -1,0 +1,17 @@
+# Lecture 06 cheat sheet candidates
+
+1. **[Must] Terminology.** Label = to predict; features = other usable attributes; training instance = label known; test instance = label unknown. Categorical label -> classes -> classification; numeric label -> regression. (6.2 s.3-8)
+2. **[Must] Majority class classifier.** Predict the most frequent training class for everything, ignores features, constant model. Baseline. (6.3)
+3. **[Must] Entropy.** E = -p log2 p - (1-p) log2(1-p), p = N1/(N0+N1). E(pure)=0, E(50/50)=1. Multi-class: E = -sum p_i log2 p_i. (6.4 s.81, 88)
+4. **[Must] Gini.** Gini = 2p(1-p). AvgGini = (n_left*Gini_left + n_right*Gini_right)/(n_left+n_right); lower is better. (6.4 s.77, 80)
+5. **[Must] Information gain.** IG = E(parent) - size-weighted average E(children). Choose split with the highest IG. (6.4 s.83-84)
+6. **[Must] ID3 steps.** One node -> pick feature with largest IG -> split -> recurse on subnodes. Pure node = leaf (majority class). Non-binary feature: k branches. Undo splits that give an empty branch. (6.4 s.51, 86-87)
+7. **[Must] Worked numbers to recognise.** Root (8,4): E=0.918. Split R: (3,4)+(5,0) -> E=0.99/0, IG=0.34, AvgGini 0.29. Other IG: P .11, Y .04, H .09, A .04. (6.4 s.79-84)
+8. **[Must] Equivalent trees test.** Write the prediction for every feature combination (truth table); equal tables = equivalent. (6.4 s.27)
+9. **[Should] Tree reliability.** Pure node with more training instances predicts better; smaller trees are better; stop at node size <10-20 even if not pure; a different feature order gives a different tree/prediction. (6.4 s.64, 68-72)
+10. **[Must] kNN steps.** 1. Find K nearest training instances (needs a distance: Hamming = number of differing features; Euclidean; Manhattan = sum |a-b|). 2. Predict the majority class among them. Ties: implementation-dependent. (6.5 s.7-8)
+11. **[Should] K choice hints.** Binary class: odd K avoids ties (HW04). K = n -> majority class of all training data. Different distances can change predictions. (HW04 task 1)
+12. **[Must] kNN pros/cons.** Pro: easy, good for low-dimensional. Con: slow at classification time, curse of dimensionality. (6.6 s.26)
+13. **[Must] Curse of dimensionality.** High-dimensional hypercube: data in corners; pairwise distances very peaked near the average, so neighbours are not much closer than others. kNN on images typically not very good (MNIST >95% still possible). (6.7 s.3-4)
+14. **[Nice] MNIST representation.** 28x28 = 784 numeric features (pixels), label = digit; distance = sum |Ai-Bi|. (6.6 s.4, 13)
+15. **[Nice] C4.5.** Adds continuous thresholds, missing values, pruning (cancel a subtree's splits to a single leaf). (6.4 s.89)

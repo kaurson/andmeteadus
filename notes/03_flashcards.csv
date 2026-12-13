@@ -1,0 +1,43 @@
+question,answer,lecture,priority,type
+What is a graph (lecture definition)?,"Data mapped to a 2D plane using graphical attributes (position, size, colour...).",03,Must,definition
+List the graphical attributes in order of primacy.,"Position, size, color, texture/linetype, angle.",03,Must,definition
+What are the two steps of scaling the data?,1) Convert original values to numeric values; 2) map numeric values to graphical parameters (coordinates/colours/shapes).,03,Must,procedure
+What must be set when scaling a categorical variable?,Order and possible values.,03,Should,definition
+What must be set when scaling a numeric variable?,Limits and transformation.,03,Should,definition
+Which colour scheme types does the lecture name?,Categorical: colours of same character. Ordered: gradient or diverging gradient. Use a predefined palette.,03,Should,definition
+What is a statistical transformation in plotting? Examples?,"A computation applied to data before drawing: histogram, density estimate, boxplot (median, IQR, outliers), trend line.",03,Must,definition
+What is a position adjustment? Examples?,"Different placement of the same geometry: bars side-by-side/stacked, jitter for dots.",03,Must,definition
+What is jitter and when is it used?,"Small random displacement of points to reduce overlap, e.g. dots over a categorical axis.",03,Should,definition
+What is faceting (small multiples)?,"Drawing the same plot for several subsets of the data, since multiple patterns in one plot are hard to distinguish.",03,Must,definition
+Difference between facet_grid and facet_wrap?,facet_grid: panels in a rows x columns grid by variables; facet_wrap: sequence of panels wrapped into rows.,03,Nice,distinguish
+Who invented the grammar of graphics and when?,"Leland Wilkinson, 1999.",03,Nice,definition
+Name the components of the grammar of graphics.,"Layer (data, mapping, geometric representation, statistical transformation, position), scaling, coordinates, facets.",03,Must,definition
+What does one layer define?,"One representation for particular data: data, mapping, geometry, statistical transformation, position.",03,Must,definition
+How do layer elements depend on each other?,Variable type limits representations; representation determines statistical transformation; position choices depend on representation.,03,Must,distinguish
+Why can scaling be a separate step in the grammar?,"Even with several layers, coordinates and colours are usually shared across layers.",03,Should,definition
+Why is the grammar of graphics popular?,Few modular concepts build almost any plot; new plot types by combining modules; fast to try many options.,03,Should,definition
+Three kinds of visualization libraries?,"Low-level (shapes, matplotlib); plot menus (seaborn); grammar of graphics (plotnine/ggplot2).",03,Nice,distinguish
+Boxplot layer: statistical transformation?,"Find median, IQR and outliers.",03,Must,definition
+Violin layer: statistical transformation?,Continuous density estimation.,03,Must,definition
+Why combine layers (e.g. violin + boxplot + points)?,Each layer gives slightly different information; makes novel plot types.,03,Should,interpret
+Which questions do you ask to analyse a graph with the grammar?,"Axes/variables, graphical attributes used, geometry, number of layers, statistical transform, scaling (special?), facets.",03,Must,procedure
+What is an 'amount'?,"A variable with non-negative values and interpretable sums (money, counts, total weight).",03,Must,definition
+Which geometry suits amounts?,"Area proportional to the amount (bars, size of element): non-negative, sum = ink used.",03,Must,definition
+Is 'number of cars sold' an amount?,"Yes: non-negative, sums meaningful. [derived]",03,Must,classify
+Is 'average salary' an amount?,No: sum of averages is not meaningful. [derived],03,Must,classify
+Is 'profit of a company' an amount?,No: can be negative. [derived],03,Should,classify
+Is 'total weight of grain transported' an amount?,Yes. [derived],03,Should,classify
+Why must a bar chart's y-axis start at 0?,Bars encode amount by length/area; truncated axis exaggerates differences.,03,Must,interpret
+Ice creams sold per day: bars or line?,Bars: it is an amount. [derived],03,Must,classify
+Temperature per day: bars or line?,"Line: not an amount, zero not meaningful. [derived]",03,Should,classify
+Pie chart: strengths and weaknesses?,"Strength: rough proportion easy. Weak: similar slices, comparing two pies, many groups hard.",03,Must,distinguish
+Stacked bars: strengths and weaknesses?,"Strength: rough proportion, shows change over time. Weak: many groups hard to read.",03,Must,distinguish
+Side-by-side bars: strengths and weaknesses?,Strength: exact comparison of group sizes. Weak: hard to see proportion of the whole.,03,Must,distinguish
+Is there an ideal visualization for proportions?,No (lecture states this).,03,Should,definition
+Five storytelling steps?,"Understand context, choose effective visual, eliminate clutter, focus attention, tell a story.",03,Must,procedure
+Questions for understanding context?,Audience? Their background? Knowledge gap you fill? Benefit they hope for? Call-to-action?,03,Should,procedure
+Goal when choosing a visual?,Understood quickly and unambiguously; best visual depends on goals and context.,03,Must,definition
+Warming stripes plot: what is mapped to colour?,Temperature (year on x); colour carries the value with a diverging gradient. [derived],03,Nice,interpret
+Which plot shows 3 variables as occupation x education with mean salary as colour?,A heatmap (HW02 task 3b).,03,Should,classify
+"Gapminder bubble chart (s.10): which attribute encodes which variable?","x position = income (GDP per capita, log scale), y position = life expectancy, size = population, colour = region. [derived]",03,Should,interpret
+"Gapminder x-axis ticks $1000, $2000, $4000, $8000 equally spaced: what scaling?","Logarithmic (non-linear): each doubling is the same distance. [derived]",03,Should,interpret

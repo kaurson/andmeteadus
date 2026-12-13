@@ -1,0 +1,59 @@
+question,answer,lecture,priority,type
+What does one neuron compute?,A non-linear activation function applied to a linear combination (weighted sum + bias) of its inputs.,09,Must,definition
+What is a feed-forward neural network?,Neurons wired into a graph with no directed cycles.,09,Must,definition
+What is an MLP?,Multi-layer perceptron: a synonym for feed-forward neural network.,09,Should,definition
+"What do the input, hidden and output layers contain?",Input: feature values. Hidden: internal constructed features. Output: model output.,09,Must,definition
+What is deep learning?,"Learning of neural networks with several (at least 2) hidden layers; usually 2-10, sometimes 100+.",09,Must,definition
+Why do networks need non-linear activations?,A linear function of linear functions is linear; without activations any depth collapses to one linear model.,09,Must,definition
+A network has no activation functions anywhere. Can more hidden layers let it model nonlinear relationships?,No. It stays linear regardless of the number of layers.,09,Must,classify
+What do hidden layers do?,They act as automatically constructed features.,09,Should,definition
+Rule-based vs classic ML vs representation learning vs deep learning: what is learned?,"Rule-based: nothing (fixed rules). Classic ML: output from hand-designed features. Representation learning: features extracted automatically. Deep learning: end-to-end, low-level to high-level features.",09,Should,distinguish
+Number of weights between a layer with n_in inputs and n_out neurons?,n_in x n_out (plus n_out biases).,09,Must,calculate
+"Shop network: 4 inputs, 5 hidden neurons, 1 output. Weights from inputs to hidden layer?",4 x 5 = 20 (biases not counted).,09,Must,calculate
+Shop network 4-5-1 with biases: total parameters?,20 + 5 hidden biases + 5 output weights + 1 output bias = 31.,09,Must,calculate
+Parameters of a 1-2-2-1 network with biases (parabola example)?,"Weights 2+4+2 = 8, biases 2+2+1 = 5, total 13 (w1..w13).",09,Should,calculate
+Parameters of a network 3-4-2-1 with biases?,(3x4+4) + (4x2+2) + (2x1+1) = 16 + 10 + 3 = 29.,09,Must,calculate
+Logistic function formula?,sigma(x) = 1 / (1 + e^-x).,09,Should,definition
+Derivative of the logistic activation in terms of its output a?,a(1 - a).,09,Nice,definition
+"Forward pass: neuron with w=(2,-1), bias 0.5, logistic activation, inputs (1,3). Output?",s = 2 - 3 + 0.5 = -0.5; a = 1/(1+e^0.5) = 0.38.,09,Must,calculate
+Gradient descent update rule?,"w <- w - eta * gradient of L(w), eta > 0 is the learning rate.",09,Must,procedure
+Stochastic gradient descent steps?,Shuffle instance indices; for each i update w <- w - eta * gradient of L_i(w) (loss on one instance).,09,Must,procedure
+GD vs SGD?,GD uses the gradient of the total loss; SGD updates per instance using that instance's loss gradient.,09,Must,distinguish
+Why is gradient descent used instead of solving gradient = 0?,"Analytic solution is too hard for deep networks, so solve numerically.",09,Should,definition
+How are the weights initialised in gradient descent?,Randomly (for example).,09,Nice,definition
+"By hand: w = 3, gradient 0.02, eta = 1. New w?",3 - 1 x 0.02 = 2.98.,09,Must,calculate
+What happens in an update when the gradient is negative?,The weight increases (w - eta x negative).,09,Should,interpret
+What is back-propagation?,"Efficient computation of the loss gradient wrt all weights by the chain rule, from the output layer backwards, storing intermediate results.",09,Must,definition
+Three phases of one training step?,"Forward pass (get y_hat), backward pass (gradient), weight update (subtract eta x gradient).",09,Must,procedure
+Training fit gets worse in the opposite direction after an update. Likely cause?,Learning rate too high (over-compensation).,09,Must,interpret
+"Can a small NN trained on x in [-1,1] extrapolate outside?","No; to predict in a wider range, extend training data.",09,Should,interpret
+Which output layer and loss for regression?,Linear output neuron and squared error (MSE).,09,Should,classify
+Which output layer and loss for K-class classification?,"Softmax output, one-hot labels, categorical cross-entropy.",09,Must,classify
+Softmax formula?,"softmax(z)_j = e^(z_j) / sum_k e^(z_k); outputs in (0,1) and sum to 1.",09,Should,definition
+Cross-entropy for two classes?,CE = -y log p - (1-y) log(1-p).,09,Should,definition
+Why softmax rather than argmax?,Argmax gives no probabilities and is hard to train with back-propagation.,09,Should,definition
+List ML objectives from the lecture.,"Accuracy, time/memory/data-efficiency, imbalance- and noise-tolerance, interpretability, fairness, generality, incrementality, calibratedness.",09,Should,definition
+"Which algorithms are slow to train but fast to test, and which the opposite?","Slow train, fast test: decision trees, random forests. Fast train, slow test: K-NN.",09,Should,distinguish
+Which is easily parallelised: random forest or SVM?,Random forest (trees learned independently); SVMs are not.,09,Nice,distinguish
+Supervised vs unsupervised learning?,"Supervised: features plus label (classification if categorical, regression if numeric). Unsupervised: no or hidden labels (clustering, other structure learning).",09,Must,distinguish
+What is active learning?,Labels must be bought for training instances from a limited budget.,09,Should,definition
+What is reinforcement learning?,An action variable instead of a label; feedback via rewards and punishments.,09,Should,definition
+Online vs one-shot vs zero-shot learning?,"Online: data arrives sequentially, model learned incrementally. One-shot: learn from one or few instances. Zero-shot: no training instances, only a class description.",09,Should,distinguish
+Name the ML approaches by family.,"Rule-based (decision trees), similarity-based (K-NN), kernel (SVM), neural networks, probabilistic (naive Bayes, Gaussian processes, Bayesian networks, CRFs).",09,Should,definition
+What is an LLM?,"A neural network (typically transformer) that generates text, trained on huge text corpora, typically to predict the next token.",09,Must,definition
+What does an LLM output at each step?,A probability distribution over the next token.,09,Must,definition
+"Define token, prompt, context, inference.",Token: short text segment. Prompt: input specifying the task. Context: tokens available for the next prediction incl. generated ones. Inference: using the trained network for predictions.,09,Must,definition
+Is a high next-token probability evidence of a correct answer?,No; high probability is not correctness (example: counting commas).,09,Should,interpret
+Three stages of LLM training?,"Pretraining (self-supervised), supervised fine-tuning (SFT), reinforcement learning (RL).",09,Must,procedure
+What makes LLM pretraining self-supervised?,Targets (next tokens) come from the data itself.,09,Must,definition
+RLHF vs RLVR?,"RLHF: rewards from human preferences. RLVR: automatic checks give rewards (math answers, code tests).",09,Should,distinguish
+What is a foundation model?,"Large neural network pretrained on broad data at scale and reusable across many tasks (LLMs, VLMs, speech, video).",09,Must,definition
+What is out-of-distribution (OOD) data?,"Data too different from the training distribution, so model performance may decrease.",09,Must,definition
+Four ways to obtain a model for a task (lecture 9.5)?,Train a new model; reuse representations; fine-tune a pretrained model; prompt a foundation model.,09,Must,procedure
+Reusing representations vs fine-tuning?,"Reusing: pretrained model fixed, train a predictor on embeddings. Fine-tuning: continue training, updating some or all pretrained parameters.",09,Must,distinguish
+What is an embedding in this lecture?,A feature vector produced by a pretrained model.,09,Should,definition
+Prompting: are model parameters changed?,"No, parameters stay fixed; examples in the prompt are part of the input.",09,Must,classify
+What should you do when using foundation models in a data science task?,"Evaluate on your task and data, compare quality and cost with a simple baseline, check extracted data and conclusions.",09,Must,procedure
+"Training accuracy ~100%, test accuracy much lower. Problem and one fix?","Overfitting. One fix [outside course material]: smaller network, fewer epochs, more data or regularisation.",09,Must,interpret
+Kaggle metric is AUC. Submit labels or probabilities?,Probabilities.,09,Should,classify
+Why can two hidden layers solve a spiral where one cannot (TensorFlow Playground)?,"Later layers combine and bend the features of earlier ones; the hidden layers construct features, so extra input features are unnecessary.",09,Nice,interpret

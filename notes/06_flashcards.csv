@@ -1,0 +1,62 @@
+question,answer,lecture,priority,type
+"In supervised learning, what is the label?","The attribute we want to predict.",06,Must,definition
+"What are features?","Attributes that are not labels and can be used for predicting. They can be categorical or numeric.",06,Must,definition
+"What is a training instance?","A row where the value of the label is known.",06,Must,definition
+"What is a test instance?","A row where the label is not known and we want to predict it.",06,Must,definition
+"Which rows of a table help predict the label of a new person?","Only rows whose label is known (training instances). A row with ??? label gives no information.",06,Must,classify
+"Classification vs regression?","Classification: label is categorical (values are classes). Regression: label is numeric.",06,Must,distinguish
+"Label = 'can use contact lenses' (Yes/No): classification or regression?","Classification, because the label is categorical.",06,Must,classify
+"Label = price of a house: classification or regression?","Regression (numeric label).",06,Must,classify
+"What is a predictive model?","A function: input = vector of feature values, output = value of the label.",06,Must,definition
+"What does the majority class classifier predict?","The more frequent class in the training data, for every instance.",06,Must,definition
+"Why is the majority class classifier a constant predictive model?","It ignores feature values, so it always outputs the same label.",06,Must,definition
+"Training labels: 8 times L=0, 4 times L=1. Majority class prediction?","L=0.",06,Must,calculate
+"What is a decision stump?","A decision tree with one decision node.",06,Must,definition
+"Stump on R, test instance R=0; rows with R=0 have 3 x L=0 and 4 x L=1. Prediction?","L=1 (majority among training rows with R=0).",06,Must,calculate
+"What is a pure node?","A node where all training instances have the same class (e.g. (5,0)).",06,Must,definition
+"In the notation (N0,N1), what do N0 and N1 mean?","Number of training instances with L=0 and with L=1 in that node.",06,Must,definition
+"Problem with a full lookup table over all features for prediction?","A test instance may have feature values that no training instance has, so there is no majority to take.",06,Should,interpret
+"How is a leaf's prediction chosen in a decision tree?","Majority class of the training instances in that node.",06,Must,procedure
+"Steps of decision tree learning with a fixed feature order?","Split by next feature; pure children become leaves; recurse on impure children with the next feature; undo splits that give an empty branch.",06,Must,procedure
+"What should you do if a split would give a branch with no training data?","Undo the split (do not make it).",06,Should,procedure
+"Does the feature order change the learned tree?","Yes. A different order gives a different tree and can give a different prediction for the same instance.",06,Must,interpret
+"Why can a tree leaf based on 1 training instance be unreliable?","Pure nodes covered by more training instances predict better; a leaf with one instance may be chance.",06,Must,interpret
+"Why are smaller trees usually better?","On average they have higher coverage (more training instances per leaf), so predictions are more reliable.",06,Must,interpret
+"When may you stop splitting even if a node is not pure?","When the node becomes small (about <10 or <20 instances).",06,Should,procedure
+"What does a good feature order achieve?","Purity sooner, so the tree is smaller.",06,Should,interpret
+"Formula for p used in impurity measures?","p = N1/(N0+N1), the share of class 1 in the node.",06,Must,definition
+"Gini impurity of a node?","Gini = 2p(1-p).",06,Must,definition
+"Average Gini after a split?","(Size_left*Gini_left + Size_right*Gini_right)/(Size_left+Size_right). Lower is better.",06,Must,definition
+"Entropy of a binary node?","E = -p log2 p - (1-p) log2(1-p).",06,Must,definition
+"Entropy of a pure node? Entropy of a 50/50 node?","0 for pure; 1 for 50/50.",06,Must,calculate
+"Information gain of a split?","Entropy before the split minus the size-weighted average entropy of the children after the split.",06,Must,definition
+"Which split does ID3 choose?","The feature with the largest information gain.",06,Must,procedure
+"Steps of ID3?","Start with one node; find feature with largest information gain; split by it; repeat recursively on subnodes.",06,Must,procedure
+"Parent (8,4) split into (3,4) and (5,0). Information gain?","E(8,4)=0.918; average after = 7/12*0.985 = 0.575; IG = 0.34.",06,Must,calculate
+"Splits of (8,4) on P,Y,H,A,R give IG 0.11, 0.04, 0.09, 0.04, 0.34. Best split?","R (highest information gain; also lowest average Gini 0.29).",06,Must,interpret
+"Gini of node (3,4)?","p=4/7=0.57; Gini = 2*0.57*0.43 = 0.49.",06,Should,calculate
+"How does ID3 split a categorical feature with k values?","Into k subtrees; compute entropy in each; IG = entropy before minus average entropy after.",06,Should,procedure
+"Entropy formula for k classes (multi-class label)?","E = -sum over i of p_i log2 p_i.",06,Should,definition
+"Which extensions does C4.5 add to ID3?","Continuous attributes (thresholds), missing values, pruning.",06,Nice,distinguish
+"What is pruning?","Cancelling all splits of a subtree and keeping it as one leaf node.",06,Nice,definition
+"When are two decision trees equivalent?","When they give the same prediction for every combination of feature values (compare truth tables).",06,Must,definition
+"Tree A: A=1 -> 0, A=0 -> 1. Tree B: R=1 -> 1; R=0 -> (A=0 ->1, A=1->0). Do they need to look alike to be equivalent?","No. Equivalent trees can have different shapes; only predictions per feature combination matter.",06,Should,interpret
+"What are the two steps of KNN?","1. Find the K training instances nearest to the test instance. 2. Predict the class with the highest frequency among the K neighbours.",06,Must,procedure
+"What does KNN need to be chosen before use?","A distance measure (and K).",06,Must,definition
+"What is Hamming distance?","Number of features with a different value between two instances.",06,Must,definition
+"1-NN idea in one sentence?","Find the most similar training instance and predict its label.",06,Must,definition
+"What happens in kNN if two training instances are at the same distance?","Tie; the result depends on the implementation (e.g. first one in the table).",06,Should,interpret
+"Why prefer odd K in binary classification?","An odd K cannot split the vote evenly, so there is no tie.",06,Should,interpret
+"KNN with K = number of training points: what is predicted?","The majority class of the whole training set (all instances vote).",06,Should,interpret
+"How is a 28x28 MNIST image represented for kNN?","As 784 numeric features (pixel values); label is the digit.",06,Must,definition
+"Distance between two digit images in the lecture?","Sum over pixels of |Ai - Bi| (pixel-wise difference).",06,Should,definition
+"Two advantages of kNN (lecture)?","Very easy to implement; good choice for low-dimensional problems.",06,Must,distinguish
+"Two disadvantages of kNN (lecture)?","Very slow in classification time; suffers from the curse of dimensionality.",06,Must,distinguish
+"What happens in a high-dimensional unit hypercube?","Almost all data are in the corners (hyper-ball has vanishing volume); pairwise distances are very peaked around the average.",06,Must,definition
+"Why does the curse of dimensionality hurt distance-based methods?","All points are almost equally far from each other, so the nearest neighbours are not much more similar than others.",06,Must,interpret
+"Does kNN fail on MNIST?","Not too badly: over 95% accuracy possible with standard distances, but in general kNN is typically not very good on image classification.",06,Should,interpret
+"Euclidean vs Manhattan distance in kNN: can the prediction differ?","Yes. Different distances can change which instances are nearest and so the majority vote.",06,Should,interpret
+"Why compare models on the same train/test split and test images?","So differences come from the model, not from different data.",06,Should,interpret
+"Why use a share of correct predictions rather than the count when comparing test sets of different size?","The count grows with test-set size; the share stays comparable.",06,Should,interpret
+"Effect of a minimum leaf size in a decision tree?","Stops the tree creating tiny leaves from very few instances, so it splits less and predictions can change.",06,Should,interpret
+"What does the Gini vs entropy setting control in a decision tree?","How a split is scored (Gini impurity or information gain from entropy); different scores can pick different splits.",06,Should,interpret
