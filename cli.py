@@ -2,7 +2,7 @@
 """Quiz yourself on the IDS flashcards.
 
 Pick a lecture, then answer shuffled multiple-choice questions.
-Wrong options are other answers from the same lecture (same card type first).
+Each card carries its own three hand-written wrong options and an explanation.
 
 Usage:
     python3 cli.py
@@ -21,7 +21,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 CSV_PATH = ROOT / "output" / "flashcards.csv"
-OPTIONS = 4
+WRONG_COLUMNS = ("wrong1", "wrong2", "wrong3")
+REQUIRED_COLUMNS = {"question", "answer", *WRONG_COLUMNS, "explanation", "lecture", "priority", "type"}
 
 LECTURE_TITLES = {
     "02": "Attributes",
@@ -46,8 +47,7 @@ def paint(text: str, code: str) -> str:
 def load_cards(path: Path = CSV_PATH) -> list[dict[str, str]]:
     with path.open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
-    required = {"question", "answer", "lecture", "priority", "type"}
-    missing = required - set(rows[0] if rows else [])
+    missing = REQUIRED_COLUMNS - set(rows[0] if rows else [])
     if missing:
         raise SystemExit(f"Flashcard file is missing columns: {', '.join(sorted(missing))}")
     return rows
@@ -61,50 +61,13 @@ def lectures_in(cards: list[dict[str, str]]) -> list[str]:
     return sorted({card["lecture"] for card in cards})
 
 
-def choices_for(
-    card: dict[str, str],
-    pool: list[dict[str, str]],
-    rng: random.Random,
-    n: int = OPTIONS,
-) -> list[str]:
-    """Return up to n shuffled options. The correct answer is always included.
-
-    Distractors prefer the same lecture and the same card type, so a
-    classify question is paired with other classify answers.
-    """
-    correct = card["answer"].strip()
-    buckets: list[list[str]] = [[], [], [], []]
-    seen = {correct}
-    for other_card in pool:
-        if other_card is card:
-            continue
-        answer = other_card["answer"].strip()
-        if not answer or answer in seen:
-            continue
-        seen.add(answer)
-        same_lecture = other_card["lecture"] == card["lecture"]
-        same_type = other_card["type"] == card["type"]
-        if same_lecture and same_type:
-            rank = 0
-        elif same_lecture:
-            rank = 1
-        elif same_type:
-            rank = 2
-        else:
-            rank = 3
-        buckets[rank].append(answer)
-
-    distractors: list[str] = []
-    for bucket in buckets:
-        rng.shuffle(bucket)
-        for answer in bucket:
-            distractors.append(answer)
-            if len(distractors) == n - 1:
-                break
-        if len(distractors) == n - 1:
-            break
-
-    options = distractors + [correct]
+def choices_for(card: dict[str, str], rng: random.Random) -> list[str]:
+    """Return the correct answer and the card's own wrong options, shuffled."""
+    options = [card["answer"].strip()]
+    for column in WRONG_COLUMNS:
+        wrong = card[column].strip()
+        if wrong and wrong not in options:
+            options.append(wrong)
     rng.shuffle(options)
     return options
 
@@ -131,27 +94,22 @@ def choose_lecture(cards: list[dict[str, str]]) -> list[dict[str, str]]:
     codes = lectures_in(cards)
     counts = {code: sum(card["lecture"] == code for card in cards) for code in codes}
     print(paint(f"\nIDS flashcards  ({len(cards)} cards)\n", "1"))
-    print(f"  {paint('0', '1')}   all lectures{' ' * 42}{len(cards):>4}")
-    for index, code in enumerate(codes, start=1):
-        title = lecture_title(code)
-        label = f"{code}  {title}"
-        print(f"  {paint(str(index), '1')}   {label:<48}{counts[code]:>4}")
-    print("\nType a number, a lecture code (e.g. 06), or q to quit.")
+    print(f"  {paint('0', '1')}   {'all lectures':<44}{len(cards):>4}")
+    for code in codes:
+        print(f"  {paint(code, '1')}  {lecture_title(code):<44}{counts[code]:>4}")
+    known = ", ".join(codes)
+    print(f"\nType a lecture code ({known}), 0 for all, or q to quit.")
 
-    by_index = {str(i): code for i, code in enumerate(codes, start=1)}
     while True:
         raw = prompt("Lecture: ").lower()
         if raw in {"q", "quit", "exit"}:
             raise SystemExit(0)
         if raw in {"0", "all", "a"}:
             return cards
-        if raw in by_index:
-            code = by_index[raw]
+        code = raw.zfill(2)
+        if code in counts:
             return [card for card in cards if card["lecture"] == code]
-        normalized = raw.zfill(2)
-        if normalized in counts:
-            return [card for card in cards if card["lecture"] == normalized]
-        print("Unknown lecture. Use the menu number or a code like 02.")
+        print(f"No lecture {raw}. Use one of: {known}.")
 
 
 def ask(card: dict[str, str], options: list[str], index: int, total: int) -> str:
@@ -163,27 +121,37 @@ def ask(card: dict[str, str], options: list[str], index: int, total: int) -> str
     letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
     for letter, option in zip(letters, options):
         print(wrap(option, f"  {letter}) "))
-    print(paint("\nA–D, s = skip, q = quit", "2"))
+    last_letter = letters[len(options) - 1]
+    print(paint(f"\nA–{last_letter}, s = skip, q = quit", "2"))
 
-    correct_letter = letters[options.index(card["answer"].strip())]
+    try:
+        correct_letter = letters[options.index(card["answer"].strip())]
+    except ValueError:
+        raise SystemExit(f"Card has no matching answer option: {card['question'][:80]}")
     while True:
         raw = prompt("Answer: ").lower()
         if raw in {"q", "quit", "exit"}:
             raise KeyboardInterrupt
         if raw in {"s", "skip", ""}:
             if raw == "":
-                print("Type A–D, s, or q.")
+                print(f"Type A–{last_letter}, s, or q.")
                 continue
             print(paint(f"Skipped. Answer: {correct_letter}) {card['answer'].strip()}", "33"))
-            return "skip"
-        if raw.upper() in letters[: len(options)]:
-            picked = raw.upper()
-            if picked == correct_letter:
+            result = "skip"
+        elif raw.upper() in letters[: len(options)]:
+            if raw.upper() == correct_letter:
                 print(paint("Correct.", "32"))
-                return "correct"
-            print(paint(f"Wrong. Correct answer: {correct_letter}) {card['answer'].strip()}", "31"))
-            return "wrong"
-        print(f"Type a letter from A to {letters[len(options) - 1]}, s, or q.")
+                result = "correct"
+            else:
+                print(paint(f"Wrong. Correct answer: {correct_letter}) {card['answer'].strip()}", "31"))
+                result = "wrong"
+        else:
+            print(f"Type a letter from A to {last_letter}, s, or q.")
+            continue
+        explanation = card.get("explanation", "").strip()
+        if explanation:
+            print(wrap(explanation, "  Why: "))
+        return result
 
 
 def run_quiz(cards: list[dict[str, str]], rng: random.Random) -> None:
@@ -194,7 +162,7 @@ def run_quiz(cards: list[dict[str, str]], rng: random.Random) -> None:
     total = len(order)
     try:
         for index, card in enumerate(order, start=1):
-            options = choices_for(card, cards, rng)
+            options = choices_for(card, rng)
             result = ask(card, options, index, total)
             if result == "correct":
                 correct += 1
@@ -221,6 +189,9 @@ def run_quiz(cards: list[dict[str, str]], rng: random.Random) -> None:
             tag = "wrong" if kind == "wrong" else "skipped"
             print(f"\n  [{tag}] {card['question']}")
             print(wrap(card["answer"].strip(), "    "))
+            explanation = card.get("explanation", "").strip()
+            if explanation:
+                print(wrap(explanation, "    Why: "))
 
 
 def filter_cards(cards: list[dict[str, str]], lecture: str | None, must: bool) -> list[dict[str, str]]:
